@@ -14,8 +14,11 @@
 bin/
 gen/
 out/
+/build/
 build/
 app/build/
+.cxx/
+*.hprof
 
 # Gradle files
 .gradle/
