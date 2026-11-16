@@ -88,8 +88,11 @@ mental-health-tracker-android/
 │       │       ├── layout/                     # Material 3 XML layouts
 │       │       ├── mipmap-*/                   # 3D glowing lotus brain launcher icons
 │       │       └── values/                     # Strings, colors, styles
+│       ├── androidTest/java/com/mentalhealth/tracker/
+│       │   └── MainActivityTest.java           # Espresso instrumented UI & navigation tests
 │       └── test/java/com/mentalhealth/tracker/
 │           ├── BreathingAndMoodLogicTest.java  # Breathing phase & mood math tests
+│           ├── DatabaseContractTest.java       # SQLite schema & column contract tests
 │           └── SentimentAndCbtTest.java        # Sentiment & CBT clinical engine tests
 ├── gradle/wrapper/             # Gradle 8.5 binary wrapper
 ├── .github/workflows/ci.yml    # Automated Android CI/CD workflow
@@ -102,25 +105,70 @@ mental-health-tracker-android/
 ## 💻 Installation & Run Guide (Tested)
 
 ### 1. Prerequisites
-* **Android Studio Iguana / Jellyfish** (or higher)
-* **JDK 17** (Standard for AGP 8.x)
+* **Android Studio Iguana / Jellyfish / Koala** (or higher)
+* **JDK 17** (Standard for Android Gradle Plugin 8.x)
 * **Android SDK** (API 24 to API 34 installed)
+* **Virtual Device (AVD)** or physical Android device (API 24+ with USB debugging enabled)
 
-### 2. Build via Command Line
+---
+
+### 2. Android Studio Setup Guide (Step-by-Step)
+
+Follow these steps to import, configure, and launch the project in Android Studio:
+
+1. **Import the Project:**
+   - Launch **Android Studio**.
+   - Click **Open** (or `File` > `Open...`).
+   - Select the root folder: `mental-health-tracker-android`.
+   - Click **OK** to open.
+
+2. **Configure JDK 17:**
+   - Open **Settings** (Windows/Linux: `Ctrl+Alt+S`, macOS: `Cmd+,`).
+   - Navigate to: **Build, Execution, Deployment** > **Build Tools** > **Gradle**.
+   - Under **Gradle JDK**, select **Embedded JDK 17** (or any installed JDK 17 / OpenJDK 17).
+   - Click **Apply** and **OK**.
+
+3. **Sync Gradle:**
+   - Click **Sync Project with Gradle Files** (elephant icon in toolbar, or `File` > `Sync Project with Gradle Files`).
+   - Wait for dependencies to resolve and build indexing to complete.
+
+4. **Set Up an Android Virtual Device (AVD):**
+   - Open **Device Manager** (`Tools` > **Device Manager**).
+   - Click **Create Virtual Device**.
+   - Choose a phone hardware profile (e.g., Pixel 7).
+   - Select a system image running **API 34 (Android 14)** or **API 33 (Android 13)**.
+   - Click **Finish** and start the virtual device.
+
+5. **Run the Application:**
+   - In the top toolbar, ensure the run configuration is set to **`app`**.
+   - Select your running emulator or connected physical device.
+   - Click the green **Run** button (or press `Shift + F10`).
+   - The app will build, deploy, and launch `MainActivity`.
+
+6. **Run Automated Tests in Android Studio:**
+   - **Local Unit Tests:** In the Project tool window, right-click `app/src/test/java` and select **Run 'Tests in 'tracker''** (or execute `./gradlew test` in terminal).
+   - **Espresso Instrumented UI Tests:** With an active emulator or device connected, right-click `app/src/androidTest/java` and select **Run 'MainActivityTest'** (or execute `./gradlew connectedAndroidTest`).
+
+---
+
+### 3. Build via Command Line
 ```bash
 # Clone the repository
 git clone https://github.com/prachizala/mental-health-tracker-android.git
 cd mental-health-tracker-android
 
-# Run unit test suite (12/12 passing)
+# Run unit test suite (16/16 passing)
 ./gradlew test
+
+# Compile instrumented Espresso UI test suite
+./gradlew compileDebugAndroidTestJavaWithJavac
 
 # Assemble release-ready Debug APK
 ./gradlew assembleDebug
 ```
 * Output APK generated at: `app/build/outputs/apk/debug/app-debug.apk`
 
-### 3. Install on Physical Device or Emulator
+### 4. Install on Physical Device or Emulator
 ```bash
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
